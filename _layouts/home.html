@@ -17,7 +17,6 @@ layout: default
       <div class="research-grid">
         {% for theme in page.research_themes %}
         <article class="theme">
-          <span class="theme-number">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           <h3>{{ theme.title | escape }}</h3>
           <p>{{ theme.description | escape }}</p>
         </article>

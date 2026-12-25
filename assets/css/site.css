@@ -39,9 +39,9 @@ img { display: block; max-width: 100%; }
 .navigation .join-nav { color: var(--light-accent); display: inline-flex; gap: 5px; align-items: center; }
 .navigation .arrow { width: 13px; height: 13px; }
 .section { padding-block: 48px; }
-.research-section { background: var(--oatmeal); padding-top: 51px; }
-.publications-section { background: var(--ivory); }
-.news-section { background: var(--oatmeal); }
+.research-section { background: var(--ivory); padding-top: 51px; }
+.publications-section { background: var(--oatmeal); }
+.news-section { background: var(--ivory); }
 .work-section { background: var(--lavender); }
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: 0; line-height: 1.22; color: var(--plum); margin: 0; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 h1 { font-size: 45px; line-height: 1.15; }
@@ -60,7 +60,7 @@ p { margin: 0 0 12px; }
 .research-overview { margin-top: 36px; }
 .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; }
 .theme { border-top: 1px solid var(--rule); padding-top: 13px; }
-.theme-number { color: var(--plum); display: block; margin-bottom: 7px; font-size: 15px; }
+.research-section .theme h3 { color: #191919; }
 .theme p { margin: 8px 0 0; }
 .button, .text-link { display: inline-flex; gap: 9px; align-items: center; font-size: 15px; line-height: 1.4; }
 .button { color: white; background: var(--plum); padding: 12px 18px; margin-top: 24px; }
@@ -73,6 +73,8 @@ p { margin: 0 0 12px; }
 .paper:first-child { padding-top: 0; }
 .paper-media { aspect-ratio: 4 / 3; overflow: hidden; }
 .paper h3 { margin: 7px 0; }
+.publications-section .paper .meta, .publications-section .paper .text-link { color: var(--ink); }
+.publications-section .paper a.text-link:hover { color: var(--plum); }
 .meta { color: var(--plum); font-size: 13px; letter-spacing: .4px; }
 .authors { font-size: 15px; color: var(--ink); margin-bottom: 10px; }
 .section-end { display: flex; justify-content: flex-end; margin-top: 22px; }
@@ -80,6 +82,7 @@ p { margin: 0 0 12px; }
 .news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
 .news-image-link { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
 .news-item h3 { margin: 13px 0 0; }
+.news-section .news-item h3, .news-section .news-item h3 a { color: #191919; }
 .latest-news { display: block; margin-top: 10px; font-size: 15px; }
 .latest-news .meta { display: block; }
 .work-section { padding-block: 42px; }
