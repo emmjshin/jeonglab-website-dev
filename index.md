@@ -2,10 +2,9 @@
 layout: default
 title: Home
 ---
-
 # Jeong Lab
 
-Welcome to our laboratory website.
+Welcome to our laboratory website!
 
 This is a development version of our new lab website.
 
