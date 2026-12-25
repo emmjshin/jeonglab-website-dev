@@ -1,16 +1,162 @@
+media:
+  input: images
+  output: /images
+  categories: [image]
+  rename: safe
+  maxsize: 8MB
+settings:
+  content:
+    merge: true
 content:
   - name: homepage
     label: Homepage
     type: file
     path: index.md
+    format: yaml-frontmatter
     fields:
-      - name: layout
-        label: Layout
-        type: string
-        default: default
-      - name: title
-        label: Page title
-        type: string
-      - name: body
-        label: Content
-        type: rich-text
+      - { name: layout, type: string, hidden: true, default: home }
+      - { name: title, type: string, hidden: true, default: Home }
+      - { name: eyebrow, label: Small introductory label, type: string }
+      - { name: headline, label: Main headline, type: string, required: true }
+      - { name: body, label: Introduction, type: rich-text }
+      - name: hero_images
+        label: Three research photographs (in display order)
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Image, type: image, required: true }
+          - { name: alt, label: Image description for accessibility, type: string, required: true }
+      - name: research_themes
+        label: Research themes
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: description, type: text, required: true }
+      - { name: news_intro, label: From the lab introduction, type: string }
+      - name: news_categories
+        label: Homepage news categories
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string, readonly: true, required: true }
+          - { name: description, type: string }
+          - { name: image, label: Fallback photo, type: image }
+          - { name: alt, label: Image description, type: string }
+      - { name: work_title, label: Work with us headline, type: string }
+      - { name: work_description, label: Work with us description, type: text }
+  - name: publications
+    label: Publications
+    type: collection
+    path: _publications
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: date, label: Publication date, type: date, required: true }
+      - { name: journal, type: string, required: true }
+      - { name: authors, type: text, required: true }
+      - { name: doi, label: DOI (without https://doi.org/), type: string }
+      - { name: image, label: Approved thumbnail, type: image }
+      - { name: image_alt, label: Image description, type: string }
+      - { name: example, label: Development example only, type: boolean, default: false }
+  - name: news
+    label: News and activities
+    type: collection
+    path: _news
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: date, type: date, required: true }
+      - name: category
+        type: select
+        required: true
+        options:
+          values: [Conferences, Fieldwork, Lab life, Publications, Awards, Other]
+      - { name: description, label: Short summary, type: text }
+      - { name: image, label: Cover photograph, type: image }
+      - { name: image_alt, label: Cover image description, type: string }
+      - { name: body, label: Article, type: rich-text }
+      - name: photos
+        label: Photo album
+        type: object
+        list: true
+        fields:
+          - { name: image, type: image, required: true }
+          - { name: alt, label: Photo description, type: string, required: true }
+      - { name: example, label: Development example only, type: boolean, default: false }
+  - name: site_details
+    label: Footer and site details
+    type: file
+    path: _data/site.yml
+    fields:
+      - { name: department, type: string }
+      - { name: institution, type: string }
+      - { name: location, type: string }
+      - { name: pi, label: Principal investigator, type: string }
+      - { name: email, label: Public PI email, type: string }
+      - { name: university_logo, label: Approved university emblem, type: image }
+      - { name: university_url, type: string }
+      - { name: github_url, type: string }
+      - { name: development, label: Development mode, type: boolean, readonly: true }
+  - name: research
+    label: Research
+    type: file
+    path: research.md
+    format: yaml-frontmatter
+    fields:
+      - { name: layout, type: string, hidden: true, default: page }
+      - { name: title, type: string, required: true }
+      - { name: permalink, type: string, hidden: true, default: /research/ }
+      - { name: body, label: Page content, type: rich-text }
+  - name: people
+    label: People
+    type: file
+    path: people.md
+    format: yaml-frontmatter
+    fields:
+      - { name: layout, type: string, hidden: true, default: page }
+      - { name: title, type: string, required: true }
+      - { name: permalink, type: string, hidden: true, default: /people/ }
+      - { name: body, label: Page content, type: rich-text }
+  - name: publications_page
+    label: Publications page introduction
+    type: file
+    path: publications.md
+    format: yaml-frontmatter
+    fields:
+      - { name: layout, type: string, hidden: true, default: publications }
+      - { name: title, type: string, required: true }
+      - { name: permalink, type: string, hidden: true, default: /publications/ }
+      - { name: body, label: Page content, type: rich-text }
+  - name: news_page
+    label: News page introduction
+    type: file
+    path: news.md
+    format: yaml-frontmatter
+    fields:
+      - { name: layout, type: string, hidden: true, default: news }
+      - { name: title, type: string, required: true }
+      - { name: permalink, type: string, hidden: true, default: /news/ }
+      - { name: body, label: Page content, type: rich-text }
+  - name: resources
+    label: Resources
+    type: file
+    path: resources.md
+    format: yaml-frontmatter
+    fields:
+      - { name: layout, type: string, hidden: true, default: page }
+      - { name: title, type: string, required: true }
+      - { name: permalink, type: string, hidden: true, default: /resources/ }
+      - { name: body, label: Page content, type: rich-text }
+  - name: join
+    label: Join us
+    type: file
+    path: join.md
+    format: yaml-frontmatter
+    fields:
+      - { name: layout, type: string, hidden: true, default: page }
+      - { name: title, type: string, required: true }
+      - { name: permalink, type: string, hidden: true, default: /join/ }
+      - { name: body, label: Page content, type: rich-text }

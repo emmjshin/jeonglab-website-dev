@@ -1,3 +1,13 @@
-title: Jeong Lab
-description: Laboratory Website - Development Version
-theme: jekyll-theme-minimal
+title: Jeong Lab of Population Genomics
+description: Exploring evolution across time and species.
+markdown: kramdown
+collections:
+  publications:
+    output: false
+  news:
+    output: false
+exclude:
+  - README.md
+  - USER_GUIDE.md
+  - HANDOVER.md
+  - .pages.yml

@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<section class="interior"><div class="wrap"><h1>{{ page.title | escape }}</h1><div class="interior-copy">{{ content }}</div>
+{% assign papers = site.publications | sort: 'date' | reverse %}
+{% assign real = papers | where_exp: 'paper', 'paper.example != true' %}
+{% if real.size > 0 %}{% assign papers = real %}{% endif %}
+{% assign previous_year = '' %}
+{% for paper in papers %}
+  {% assign year = paper.date | date: '%Y' %}
+  {% if year != previous_year %}<h2 style="margin-top:32px">{{ year }}{% if paper.example %} · Layout examples{% endif %}</h2>{% assign previous_year = year %}{% endif %}
+  {% include publication.html paper=paper %}
+{% else %}<p>Publications will be added here.</p>{% endfor %}
+</div></section>

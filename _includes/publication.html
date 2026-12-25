@@ -1,0 +1,10 @@
+{% assign paper = include.paper %}
+<article class="paper">
+  <div class="paper-media">{% include media.html src=paper.image alt=paper.image_alt %}</div>
+  <div class="paper-text">
+    <div class="meta">{{ paper.journal | escape }}{% if paper.date %} · {{ paper.date | date: '%Y' }}{% endif %}{% if paper.example %} · Example entry{% endif %}</div>
+    <h3>{{ paper.title | escape }}</h3>
+    {% if paper.authors %}<p class="authors">{{ paper.authors | escape }}</p>{% endif %}
+    {% if paper.doi and paper.doi != '' %}<a class="text-link" href="https://doi.org/{{ paper.doi | escape }}">Read paper {% include arrow.html diagonal=true %}</a>{% endif %}
+  </div>
+</article>

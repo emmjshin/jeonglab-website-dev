@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  {% if site.data.site.development %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      {% include brand.html %}
+      <nav class="navigation" aria-label="Main navigation">
+        {% assign names = 'Research,People,Publications,News,Resources,Join us' | split: ',' %}
+        {% assign paths = '/research/,/people/,/publications/,/news/,/resources/,/join/' | split: ',' %}
+        {% for name in names %}
+          {% assign target = paths[forloop.index0] %}
+          <a href="{{ target | relative_url }}"{% if page.url == target %} aria-current="page"{% endif %}{% if forloop.last %} class="join-nav"{% endif %}>{{ name }}{% if forloop.last %}{% include arrow.html diagonal=true %}{% endif %}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          {% include brand.html %}
+          <div class="footer-details">{{ site.data.site.department | escape }}<br>{{ site.data.site.institution | escape }}<br>{{ site.data.site.location | escape }}</div>
+        </div>
+        <div class="footer-contact">
+          <div>{{ site.data.site.pi | escape }}</div>
+          {% if site.data.site.email and site.data.site.email != '' %}<a href="mailto:{{ site.data.site.email | escape }}">{{ site.data.site.email | escape }}</a>{% else %}<span class="muted-light">PI email to be confirmed</span>{% endif %}
+        </div>
+        <div class="footer-university">
+          {% if site.data.site.university_logo and site.data.site.university_logo != '' %}
+          <a href="{{ site.data.site.university_url | escape }}"><img src="{{ site.data.site.university_logo | relative_url }}" alt="{{ site.data.site.institution | escape }}" class="university-logo"></a>
+          {% else %}<a href="{{ site.data.site.university_url | escape }}" class="university-placeholder">SNU<span>University logo pending</span></a>{% endif %}
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© Jeong Lab of Population Genomics{% if site.data.site.development %} · Development prototype{% endif %}</span><a href="{{ site.data.site.github_url | escape }}">GitHub {% include arrow.html diagonal=true %}</a></div>
+    </div>
+  </footer>
+</body>
+</html>

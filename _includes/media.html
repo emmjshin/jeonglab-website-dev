@@ -1,0 +1,5 @@
+{% if include.src and include.src != '' %}
+<img class="media {{ include.class }}" src="{{ include.src | relative_url }}" alt="{{ include.alt | default: '' | escape }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async">
+{% else %}
+<div class="media media-empty {{ include.class }}" role="img" aria-label="{{ include.alt | default: 'Image placeholder' | escape }}"><span>Image pending</span></div>
+{% endif %}
