@@ -43,7 +43,7 @@ img { display: block; max-width: 100%; }
 .publications-section { background: var(--ivory); }
 .news-section { background: var(--oatmeal); }
 .work-section { background: var(--lavender); }
-h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: 0; line-height: 1.22; color: var(--plum); margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: 0; line-height: 1.22; color: var(--plum); margin: 0; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 h1 { font-size: 45px; line-height: 1.15; }
 h2 { font-size: 29px; margin-bottom: 22px; }
 h3 { font: 400 19px/1.4 var(--sans); color: var(--plum); margin: 0; }
