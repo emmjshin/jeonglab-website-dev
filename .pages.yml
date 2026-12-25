@@ -1,0 +1,16 @@
+content:
+  - name: homepage
+    label: Homepage
+    type: file
+    path: index.md
+    fields:
+      - name: layout
+        label: Layout
+        type: string
+        default: default
+      - name: title
+        label: Page title
+        type: string
+      - name: body
+        label: Content
+        type: rich-text
