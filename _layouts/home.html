@@ -10,7 +10,7 @@ layout: default
     </div>
     <div class="hero-images">
       {% for photo in page.hero_images limit:3 %}
-        {% include media.html src=photo.image alt=photo.alt eager=true %}
+        <div class="hero-frame">{% include media.html src=photo.image alt=photo.alt eager=true %}</div>
       {% endfor %}
     </div>
     <div class="research-overview">
@@ -54,7 +54,6 @@ layout: default
           {% if latest and latest.image and latest.image != '' %}{% include media.html src=latest.image alt=latest.image_alt %}{% else %}{% include media.html src=category.image alt=category.alt %}{% endif %}
           </a>
           <h3><a href="{{ '/news/' | relative_url }}#{{ category.name | slugify }}">{{ category.name | escape }}</a></h3>
-          <p>{{ category.description | escape }}</p>
           {% if latest and latest.example != true %}<a class="latest-news" href="{{ '/news/' | relative_url }}#{{ category.name | slugify }}">{{ latest.title | escape }} <span class="meta">{{ latest.date | date: '%d %b %Y' }}</span></a>{% endif %}
         </article>
       {% endfor %}

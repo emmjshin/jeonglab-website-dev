@@ -6,19 +6,19 @@
   --plum: #665477;
   --lavender: #E9E4EF;
   --woodland: #53644F;
-  --ink: #454B43;
+  --ink: #5D605C;
   --rule: #C5BEB1;
   --light: #F3EFE6;
   --light-muted: #D0D8CB;
   --light-accent: #D8CBE5;
-  --sans: Arial, Helvetica, sans-serif;
+  --sans: "Helvetica Neue", Arial, Helvetica, sans-serif;
   --brand: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
   --content-width: 1160px;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; }
-body { margin: 0; background: var(--oatmeal); color: var(--ink); font: 17px/1.65 var(--sans); }
+body { margin: 0; background: var(--oatmeal); color: var(--ink); font: 300 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 a { color: var(--plum); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
@@ -52,10 +52,12 @@ p { margin: 0 0 12px; }
 .hero-copy h1 { max-width: none; }
 .intro { font-size: 17px; line-height: 1.65; margin-top: 17px; }
 .intro p:last-child { margin-bottom: 0; }
-.hero-images { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 5px; height: clamp(155px, 26vw, 315px); margin-top: 29px; }
+.hero-images { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 5px; height: clamp(155px, 26vw, 315px); margin-top: 29px; overflow: hidden; }
+.hero-frame { min-width: 0; min-height: 0; overflow: hidden; position: relative; }
+.hero-frame > .media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .media { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; display: block; }
 .media-empty { background: #E2DED4; display: grid; place-items: center; color: #53644F; font-size: 12px; }
-.research-overview { margin-top: 33px; }
+.research-overview { margin-top: 36px; }
 .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; }
 .theme { border-top: 1px solid var(--rule); padding-top: 13px; }
 .theme-number { color: var(--plum); display: block; margin-bottom: 7px; font-size: 15px; }
@@ -64,20 +66,20 @@ p { margin: 0 0 12px; }
 .button { color: white; background: var(--plum); padding: 12px 18px; margin-top: 24px; }
 .button:hover { background: #554361; text-decoration: none; }
 .button:focus-visible { outline-color: var(--plum); }
-.text-link { color: var(--plum); }
+.text-link { color: var(--plum); font-weight: 400; }
+.paper-link-pending { cursor: default; }
 .papers { display: grid; gap: 0; }
 .paper { display: grid; grid-template-columns: minmax(120px, 205px) minmax(0, 1fr); gap: 24px; align-items: start; padding: 16px 0 20px; border-bottom: 1px solid #DCD7CF; }
 .paper:first-child { padding-top: 0; }
 .paper-media { aspect-ratio: 4 / 3; overflow: hidden; }
 .paper h3 { margin: 7px 0; }
 .meta { color: var(--plum); font-size: 13px; letter-spacing: .4px; }
-.authors { font-size: 15px; color: #62665F; margin-bottom: 10px; }
+.authors { font-size: 15px; color: var(--ink); margin-bottom: 10px; }
 .section-end { display: flex; justify-content: flex-end; margin-top: 22px; }
 .section-intro { color: var(--ink); margin: -8px 0 23px; }
 .news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
 .news-image-link { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
-.news-item h3 { margin: 13px 0 10px; }
-.news-item p { color: var(--ink); font-size: 17px; border-top: 1px solid var(--rule); padding-top: 10px; margin-bottom: 0; }
+.news-item h3 { margin: 13px 0 0; }
 .latest-news { display: block; margin-top: 10px; font-size: 15px; }
 .latest-news .meta { display: block; }
 .work-section { padding-block: 42px; }
@@ -134,7 +136,7 @@ p { margin: 0 0 12px; }
   h1 { font-size: 32px; }
   h2 { font-size: 27px; }
   .intro { font-size: 17px; }
-  .hero-images { grid-template-columns: 2fr 1fr 1fr; height: 128px; }
+  .hero-images { height: 128px; }
   .research-grid { grid-template-columns: 1fr; gap: 19px; }
   .theme h3 { font-size: 18px; }
   .theme p { font-size: 16px; }
