@@ -26,11 +26,9 @@
   <main id="main">{{ content }}</main>
   <footer class="site-footer">
     <div class="wrap">
+      <div class="footer-brand">{% include brand.html %}</div>
       <div class="footer-top">
-        <div>
-          {% include brand.html %}
-          <div class="footer-details">{{ site.data.site.department | escape }}<br>{{ site.data.site.institution | escape }}<br>{{ site.data.site.location | escape }}</div>
-        </div>
+        <div class="footer-details">{{ site.data.site.department | escape }}<br>{{ site.data.site.institution | escape }}<br>{{ site.data.site.location | escape }}</div>
         <div class="footer-contact">
           <div>{{ site.data.site.pi | escape }}</div>
           {% if site.data.site.email and site.data.site.email != '' %}<a href="mailto:{{ site.data.site.email | escape }}">{{ site.data.site.email | escape }}</a>{% else %}<span class="muted-light">PI email to be confirmed</span>{% endif %}
