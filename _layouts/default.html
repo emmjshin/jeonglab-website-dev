@@ -6,7 +6,7 @@
   <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ site.description | escape }}">
   {% if site.data.site.development %}<meta name="robots" content="noindex, nofollow">{% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
