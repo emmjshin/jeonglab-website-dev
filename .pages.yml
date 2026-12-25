@@ -16,7 +16,6 @@ content:
     fields:
       - { name: layout, type: string, hidden: true, default: home }
       - { name: title, type: string, hidden: true, default: Home }
-      - { name: eyebrow, label: Small introductory label, type: string }
       - { name: headline, label: Main headline, type: string, required: true }
       - { name: body, label: Introduction, type: rich-text }
       - name: hero_images
@@ -73,8 +72,9 @@ content:
         type: select
         required: true
         options:
-          values: [Conferences, Fieldwork, Lab life, Publications, Awards, Other]
+          values: [Conferences, Media, Lab life, Fieldwork, Publications, Awards, Other]
       - { name: description, label: Short summary, type: text }
+      - { name: source_url, label: External article or interview URL (optional), type: string }
       - { name: image, label: Cover photograph, type: image }
       - { name: image_alt, label: Cover image description, type: string }
       - { name: body, label: Article, type: rich-text }

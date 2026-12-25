@@ -2,7 +2,7 @@
 layout: default
 ---
 <section class="interior"><div class="wrap"><h1>{{ page.title | escape }}</h1><div class="interior-copy">{{ content }}</div>
-{% assign categories = 'Conferences,Fieldwork,Lab life,Publications,Awards,Other' | split: ',' %}
+{% assign categories = 'Conferences,Media,Lab life,Fieldwork,Publications,Awards,Other' | split: ',' %}
 {% assign entries = site.news | sort: 'date' | reverse %}
 {% for category in categories %}
   {% assign category_entries = entries | where: 'category', category %}
@@ -15,6 +15,7 @@ layout: default
         {% if entry.image and entry.image != '' %}<div class="news-cover">{% include media.html src=entry.image alt=entry.image_alt %}</div>{% endif %}
         {% if entry.description %}<p>{{ entry.description | escape }}</p>{% endif %}
         <div class="interior-copy">{{ entry.content | markdownify }}</div>
+        {% if entry.source_url and entry.source_url != '' %}<a class="text-link" href="{{ entry.source_url | escape }}">View original coverage {% include arrow.html diagonal=true %}</a>{% endif %}
         {% if entry.photos and entry.photos.size > 0 %}<div class="album">{% for photo in entry.photos %}<img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">{% endfor %}</div>{% endif %}
       </article>
     {% else %}<p>Updates will appear here.</p>{% endfor %}

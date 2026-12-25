@@ -1,8 +1,7 @@
 ---
 layout: home
 title: Home
-eyebrow: Population & Evolutionary Genomics
-headline: Exploring evolution across time and species.
+headline: POPULATION & EVOLUTIONARY GENOMICS
 hero_images:
   - image: /images/placeholder-steppe.svg
     alt: Illustrative placeholder for ancient human research imagery
@@ -11,30 +10,30 @@ hero_images:
   - image: /images/placeholder-arachnid.svg
     alt: Illustrative placeholder for invertebrate research imagery
 research_themes:
-  - title: Population history
-    description: Tracing origins, migrations and demographic change across time and geography.
-  - title: Domestication & evolution
-    description: Understanding how humans and other species have shaped each other's evolutionary histories.
-  - title: Adaptation & diversity
-    description: Exploring natural selection and the genetic basis of phenotypic variation.
-  - title: Comparative genomics
-    description: Investigating evolutionary relationships and genomic diversity across species.
+  - title: Ancient human genomics
+    description: Reconstructing human population history, migrations and past societies through ancient DNA.
+  - title: Ancient livestock genomics
+    description: Investigating the origins, domestication and demographic history of livestock using ancient and modern genomes.
+  - title: Polar animal genomics
+    description: Exploring population history, genetic diversity and demographic changes in polar species.
+  - title: Invertebrate genomics
+    description: Understanding population history, range expansion and adaptation across diverse invertebrate species.
 news_intro: Research, experiences and moments beyond the genome.
 news_categories:
   - name: Conferences
     description: Talks, posters and scientific meetings.
     image: /images/placeholder-conference.svg
     alt: Placeholder for conference photographs
-  - name: Fieldwork
-    description: Research beyond the laboratory.
-    image: /images/placeholder-fieldwork.svg
-    alt: Placeholder for fieldwork photographs
+  - name: Media
+    description: Interviews, news coverage and university features.
+    image: ""
+    alt: Placeholder for media coverage
   - name: Lab life
     description: Achievements and moments together.
     image: /images/placeholder-lab.svg
     alt: Placeholder for lab life photographs
-work_title: Curiosity is where research begins.
-work_description: Interested in genetics, evolution or computational biology? Explore opportunities to study, learn and collaborate with us.
+work_title: Interested in population genomics?
+work_description: Explore opportunities to study, learn and collaborate with us.
 ---
 
 We use ancient and modern genomes to investigate the history, diversity and evolution of humans and other species.

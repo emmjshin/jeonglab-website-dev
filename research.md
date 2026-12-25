@@ -3,22 +3,20 @@ layout: page
 title: Research
 permalink: /research/
 ---
-Our research investigates evolutionary history using ancient and modern genomes. The following research themes are a provisional overview for this development website.
+We use population genetic theory and genomic data to investigate evolutionary history across populations, species and timescales. Our research draws on ancient and modern genomes to study the effects of mutation, genetic drift, gene flow and natural selection.
 
-## Population history
+## Ancient human genomics
 
-Origins, migrations, admixture and demographic change across populations.
+We use ancient DNA to reconstruct human population history and investigate migration, genetic ancestry and social organization in past societies. Our research includes archaeological populations from the Eurasian steppe and the Korean Peninsula, with genomic analyses of kinship, population structure and endogamy.
 
-## Domestication & evolution
+## Ancient livestock genomics
 
-The demographic and evolutionary history of domesticated animals and other human-associated species.
+We study the origins, domestication and demographic history of livestock using ancient and modern genomes. Our research includes the evolutionary history of cattle across Eurasia, as well as other domesticated animals such as sheep, goats, reindeer and chickens.
 
-## Adaptation & diversity
+## Polar animal genomics
 
-Natural selection and the genetic basis of phenotypic variation, including emerging research directions.
+We investigate population history, genetic diversity and demographic changes in polar species, including muskoxen and Weddell seals. By examining ancient and modern genomic data where available, we study population differentiation, demographic decline and processes relevant to extinction risk.
 
-## Comparative genomics
+## Invertebrate genomics
 
-Genomic diversity and evolutionary relationships across species, including emerging non-human research.
-
-Detailed projects, methods, study organisms and collaborations will be added after lab review.
+We study population history, genetic structure, range expansion and adaptation in diverse invertebrates. Current research interests include lovebugs, mosquitoes, arachnids, nematodes, leeches and polychaetes. Genomic analyses of East Asian lovebug populations examine genetic differentiation, demographic bottlenecks, range expansion and signals of natural selection.
