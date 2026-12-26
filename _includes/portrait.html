@@ -1,0 +1,5 @@
+{% if include.member.portrait and include.member.portrait != '' %}
+  <div class="portrait {{ include.class }}">{% include media.html src=include.member.portrait alt=include.member.portrait_alt %}</div>
+{% else %}
+  <div class="portrait portrait-placeholder {{ include.class }}" role="img" aria-label="Portrait not yet available"><svg viewBox="0 0 40 50" aria-hidden="true" fill="currentColor"><circle cx="20" cy="14" r="10"/><path d="M2 46V38a18 18 0 0136 0v8Z"/></svg></div>
+{% endif %}

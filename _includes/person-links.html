@@ -1,0 +1,8 @@
+{% if include.member.email and include.member.email != '' or include.member.links.size > 0 %}
+<div class="person-links">
+  {% if include.member.email and include.member.email != '' %}<a href="mailto:{{ include.member.email | escape }}">Email</a>{% endif %}
+  {% for link in include.member.links %}
+    {% if link.url and link.url != '' %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endif %}
+  {% endfor %}
+</div>
+{% endif %}

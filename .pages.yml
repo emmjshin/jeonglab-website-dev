@@ -25,13 +25,6 @@ content:
         fields:
           - { name: image, label: Image, type: image, required: true }
           - { name: alt, label: Image description for accessibility, type: string, required: true }
-      - name: research_themes
-        label: Research themes
-        type: object
-        list: true
-        fields:
-          - { name: title, type: string, required: true }
-          - { name: description, type: text, required: true }
       - { name: news_intro, label: From the lab introduction, type: string }
       - name: news_categories
         label: Homepage news categories
@@ -56,6 +49,14 @@ content:
       - { name: journal, type: string, required: true }
       - { name: authors, type: text, required: true }
       - { name: doi, label: DOI (without https://doi.org/), type: string }
+      - name: research_areas
+        label: Associated research areas
+        type: reference
+        options: {collection: research_areas, multiple: true, value: "{basename}", label: "{primary}"}
+      - name: members
+        label: Associated lab members
+        type: reference
+        options: {collection: members, multiple: true, value: "{basename}", label: "{primary}"}
       - { name: image, label: Approved thumbnail, type: image }
       - { name: image_alt, label: Image description, type: string }
       - { name: example, label: Development example only, type: boolean, default: false }
@@ -65,6 +66,8 @@ content:
     path: _news
     format: yaml-frontmatter
     filename: "{year}-{month}-{day}-{primary}.md"
+    subfolders: false
+    operations: {rename: false}
     fields:
       - { name: title, type: string, required: true }
       - { name: date, type: date, required: true }
@@ -77,6 +80,7 @@ content:
       - { name: source_url, label: External article or interview URL (optional), type: string }
       - { name: image, label: Cover photograph, type: image }
       - { name: image_alt, label: Cover image description, type: string }
+      - { name: image_caption, label: Cover image caption, type: string }
       - { name: body, label: Article, type: rich-text }
       - name: photos
         label: Photo album
@@ -85,6 +89,7 @@ content:
         fields:
           - { name: image, type: image, required: true }
           - { name: alt, label: Photo description, type: string, required: true }
+          - { name: caption, type: string }
       - { name: example, label: Development example only, type: boolean, default: false }
   - name: site_details
     label: Footer and site details
@@ -106,7 +111,7 @@ content:
     path: research.md
     format: yaml-frontmatter
     fields:
-      - { name: layout, type: string, hidden: true, default: page }
+      - { name: layout, type: string, hidden: true, default: research_index }
       - { name: title, type: string, required: true }
       - { name: permalink, type: string, hidden: true, default: /research/ }
       - { name: body, label: Page content, type: rich-text }
@@ -116,7 +121,7 @@ content:
     path: people.md
     format: yaml-frontmatter
     fields:
-      - { name: layout, type: string, hidden: true, default: page }
+      - { name: layout, type: string, hidden: true, default: people_index }
       - { name: title, type: string, required: true }
       - { name: permalink, type: string, hidden: true, default: /people/ }
       - { name: body, label: Page content, type: rich-text }
@@ -160,3 +165,87 @@ content:
       - { name: title, type: string, required: true }
       - { name: permalink, type: string, hidden: true, default: /join/ }
       - { name: body, label: Page content, type: rich-text }
+  - name: research_areas
+    label: Research areas
+    type: collection
+    path: _research_areas
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    subfolders: false
+    operations: {rename: false, delete: false}
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: order, label: Display order, type: number, default: 100, required: true }
+      - { name: featured, label: Show on homepage, type: boolean, default: true }
+      - { name: archived, label: Archive (hide from directories, retain page URL), type: boolean, default: false }
+      - { name: home_description, label: Homepage summary, type: text, required: true }
+      - { name: question, label: Overview research question, type: text }
+      - { name: description, label: Overview description, type: text, required: true }
+      - { name: image, label: Research image, type: image }
+      - { name: image_alt, label: Image description, type: string }
+      - { name: image_caption, label: Image caption, type: string }
+      - { name: body, label: Research introduction, type: rich-text }
+      - { name: questions, label: Research questions, type: rich-text }
+      - name: projects
+        label: Research projects
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: description, type: rich-text }
+          - { name: image, type: image }
+          - { name: image_alt, label: Image description, type: string }
+          - { name: caption, type: string }
+  - name: members
+    label: Lab members
+    type: collection
+    path: _members
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    subfolders: false
+    operations: {rename: false}
+    fields:
+      - { name: title, label: Full name, type: string, required: true }
+      - name: group
+        label: Directory group
+        type: select
+        required: true
+        options: {values: [Principal investigator, Postdoctoral researchers, Research staff, Graduate students, Undergraduate researchers, Visiting researchers]}
+      - { name: role, label: Position or degree, type: string, required: true }
+      - name: status
+        type: select
+        default: Current
+        options: {values: [Current, Alumni]}
+      - { name: order, label: Display order, type: number, default: 100 }
+      - { name: portrait, type: image }
+      - { name: portrait_alt, label: Portrait description, type: string }
+      - { name: interest, label: Short research interest, type: text }
+      - { name: affiliation, label: Affiliation, type: string }
+      - { name: joined, label: Year joined, type: string }
+      - { name: years, label: Years in lab (alumni), type: string }
+      - { name: current_affiliation, label: Current affiliation (alumni), type: string }
+      - { name: email, label: Public email, type: string }
+      - name: links
+        label: Academic links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: url, type: string, required: true }
+      - name: research_areas
+        label: Associated research areas
+        type: reference
+        options: {collection: research_areas, multiple: true, value: "{basename}", label: "{primary}"}
+      - { name: body, label: Research interests and biography, type: rich-text }
+      - { name: education, type: rich-text }
+      - { name: example, label: Development example only, type: boolean, default: false }
+  - name: alumni_page
+    label: Alumni page introduction
+    type: file
+    path: alumni.md
+    fields:
+      - { name: title, type: string, hidden: true, default: People }
+      - { name: layout, type: string, hidden: true, default: people_index }
+      - { name: permalink, type: string, hidden: true, default: /people/alumni/ }
+      - { name: alumni, type: boolean, hidden: true, default: true }
+      - { name: body, label: Introduction, type: rich-text }

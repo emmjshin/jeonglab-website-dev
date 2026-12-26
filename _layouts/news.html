@@ -1,24 +1,37 @@
 ---
 layout: default
 ---
-<section class="interior"><div class="wrap"><h1>{{ page.title | escape }}</h1><div class="interior-copy">{{ content }}</div>
-{% assign categories = 'Conferences,Media,Lab life,Fieldwork,Publications,Awards,Other' | split: ',' %}
-{% assign entries = site.news | sort: 'date' | reverse %}
-{% for category in categories %}
-  {% assign category_entries = entries | where: 'category', category %}
-  {% assign real_entries = category_entries | where_exp: 'item', 'item.example != true' %}
-  {% if real_entries.size > 0 %}{% assign category_entries = real_entries %}{% endif %}
-  <section class="news-group" id="{{ category | slugify }}"><h2>{{ category }}</h2>
-    {% for entry in category_entries %}
-      <article class="news-entry">
-        <div class="meta">{% if entry.example %}Example entry · {% endif %}{{ entry.date | date: '%d %b %Y' }}</div><h3>{{ entry.title | escape }}</h3>
-        {% if entry.image and entry.image != '' %}<div class="news-cover">{% include media.html src=entry.image alt=entry.image_alt %}</div>{% endif %}
-        {% if entry.description %}<p>{{ entry.description | escape }}</p>{% endif %}
-        <div class="interior-copy">{{ entry.content | markdownify }}</div>
-        {% if entry.source_url and entry.source_url != '' %}<a class="text-link" href="{{ entry.source_url | escape }}">View original coverage {% include arrow.html diagonal=true %}</a>{% endif %}
-        {% if entry.photos and entry.photos.size > 0 %}<div class="album">{% for photo in entry.photos %}<img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">{% endfor %}</div>{% endif %}
+<section class="interior directory-page news-board"><div class="wrap">
+  <h1>{{ page.title | escape }}</h1>
+  <nav class="subnav" aria-label="News categories" data-news-controls hidden>
+    <button type="button" data-category="all" aria-pressed="true">All</button>
+    {% assign categories = 'Conferences,Media,Publications,Awards,Lab life,Fieldwork,Other' | split: ',' %}
+    {% for category in categories %}<button type="button" data-category="{{ category | slugify }}" aria-pressed="false">{{ category }}</button>{% endfor %}
+  </nav>
+  <div class="news-controls" data-news-controls hidden>
+    <label class="news-search"><span class="visually-hidden">Search news</span><input type="search" id="news-search" placeholder="Search news"></label>
+    <label><span class="visually-hidden">Sort news</span><select id="news-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+  </div>
+  <p class="directory-meta news-count" id="news-count" aria-live="polite"></p>
+  <div class="news-list" id="news-list">
+    {% assign entries = site.news | sort: 'date' | reverse %}
+    {% unless site.data.site.development %}{% assign entries = entries | where_exp: 'item', 'item.example != true' %}{% endunless %}
+    {% for entry in entries %}
+      <article class="news-list-entry" data-category="{{ entry.category | slugify }}" data-date="{{ entry.date | date: '%Y-%m-%d' }}" data-search="{{ entry.title | append: ' ' | append: entry.description | append: ' ' | append: entry.content | strip_html | normalize_whitespace | escape }}">
+        <a class="news-list-row" href="{{ entry.url | relative_url }}">
+          <div class="news-thumb">{% include media.html src=entry.image alt=entry.image_alt %}</div>
+          <div class="news-list-text">
+            <div class="directory-meta">{{ entry.category | escape }}{% if entry.example %} · Example entry{% endif %}</div>
+            <h2 class="content-title">{{ entry.title | escape }}</h2>
+            <time class="directory-meta" datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y.%m.%d' }}</time>
+          </div>
+          {% include arrow.html %}
+        </a>
       </article>
-    {% else %}<p>Updates will appear here.</p>{% endfor %}
-  </section>
-{% endfor %}
+    {% else %}<p>No news yet.</p>{% endfor %}
+  </div>
+  <p id="news-empty" hidden>No matching posts.</p>
+  <nav class="news-pagination" id="news-pagination" aria-label="News pages" hidden></nav>
+  <noscript><p class="directory-meta">Enable JavaScript to search, filter or sort. All articles are listed above.</p></noscript>
 </div></section>
+<script src="{{ '/assets/js/news.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>

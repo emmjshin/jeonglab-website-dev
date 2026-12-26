@@ -15,10 +15,11 @@ layout: default
     <div class="research-overview">
       <h2>Our research</h2>
       <div class="research-grid">
-        {% for theme in page.research_themes %}
+        {% assign themes = site.research_areas | sort: 'order' | where_exp: 'area', 'area.archived != true and area.featured != false' %}
+        {% for theme in themes %}
         <article class="theme">
           <h3>{{ theme.title | escape }}</h3>
-          <p>{{ theme.description | escape }}</p>
+          <p>{{ theme.home_description | escape }}</p>
         </article>
         {% endfor %}
       </div>
@@ -41,6 +42,7 @@ layout: default
     <h2 id="news-title">From the lab</h2>
     <p class="section-intro">{{ page.news_intro | escape }}</p>
     {% assign entries = site.news | sort: 'date' | reverse %}
+    {% unless site.data.site.development %}{% assign entries = entries | where_exp: 'item', 'item.example != true' %}{% endunless %}
     <div class="news-grid">
       {% for category in page.news_categories %}
         {% assign matching = entries | where: 'category', category.name %}
@@ -52,7 +54,7 @@ layout: default
           {% if latest and latest.image and latest.image != '' %}{% include media.html src=latest.image alt=latest.image_alt %}{% else %}{% include media.html src=category.image alt=category.alt %}{% endif %}
           </a>
           <h3><a href="{{ '/news/' | relative_url }}#{{ category.name | slugify }}">{{ category.name | escape }}</a></h3>
-          {% if latest and latest.example != true %}<a class="latest-news" href="{{ '/news/' | relative_url }}#{{ category.name | slugify }}">{{ latest.title | escape }} <span class="meta">{{ latest.date | date: '%d %b %Y' }}</span></a>{% endif %}
+          {% if latest and latest.example != true %}<a class="latest-news" href="{{ latest.url | relative_url }}">{{ latest.title | escape }} <span class="meta">{{ latest.date | date: '%d %b %Y' }}</span></a>{% endif %}
         </article>
       {% endfor %}
     </div>

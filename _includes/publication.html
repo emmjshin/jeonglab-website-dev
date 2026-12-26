@@ -1,6 +1,6 @@
 {% assign paper = include.paper %}
-<article class="paper">
-  <div class="paper-media">{% include media.html src=paper.image alt=paper.image_alt %}</div>
+<article class="paper{% if include.compact %} paper-compact{% endif %}" data-areas="{{ paper.research_areas | join: ' ' | escape }}">
+  {% unless include.compact %}<div class="paper-media">{% include media.html src=paper.image alt=paper.image_alt %}</div>{% endunless %}
   <div class="paper-text">
     <div class="meta">{{ paper.journal | escape }}{% if paper.date %} · {{ paper.date | date: '%Y' }}{% endif %}{% if paper.example %} · Example entry{% endif %}</div>
     <h3>{{ paper.title | escape }}</h3>

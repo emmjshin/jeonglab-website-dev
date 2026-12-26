@@ -9,15 +9,6 @@ hero_images:
     alt: Illustrative placeholder for animal genomics imagery
   - image: /images/placeholder-arachnid.svg
     alt: Illustrative placeholder for invertebrate research imagery
-research_themes:
-  - title: Ancient human genomics
-    description: Reconstructing human population history, migrations and past societies through ancient DNA.
-  - title: Ancient livestock genomics
-    description: Investigating the origins, domestication and demographic history of livestock using ancient and modern genomes.
-  - title: Polar animal genomics
-    description: Exploring population history, genetic diversity and demographic changes in polar species.
-  - title: Invertebrate genomics
-    description: Understanding population history, range expansion and adaptation across diverse invertebrate species.
 news_intro: Research, experiences and moments beyond the genome.
 news_categories:
   - name: Conferences

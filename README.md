@@ -24,3 +24,7 @@ Replace all illustrative images and examples with approved content; verify the p
 After moving to the lab organization, verify Pages settings, authorize Pages CMS on the destination repository, invite collaborators and retest the content-to-deployment path. Keep URLs relative; do not hardcode the temporary repository prefix. Rich-text inline images may need project-aware URLs; use the dedicated image and photo album fields for portable images.
 
 The wordmark uses a local system font stack (Source Sans 3 if installed, then Helvetica Neue, Arial). Headings use Georgia and body text Arial. No external font or image dependencies.
+
+## Subpages
+
+Research areas, people and news are Jekyll output collections with stable filename-based URLs. The Research and People directories and homepage research themes are generated from collection records; publications and members reference research-area basenames. No external database or JavaScript framework is required. The news board uses small local JavaScript for search, sorting, category filtering and pagination; all article links remain readable without JavaScript. A research archive flag retains a direct page while removing it from directories. See USER_GUIDE.md for editorial workflows.

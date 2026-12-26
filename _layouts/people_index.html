@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<section class="interior directory-page"><div class="wrap">
+  <h1>{{ page.title | escape }}</h1>
+  <nav class="subnav" aria-label="People categories">
+    <a href="{{ '/people/' | relative_url }}"{% unless page.alumni %} aria-current="page"{% endunless %}>Current members</a>
+    <a href="{{ '/people/alumni/' | relative_url }}"{% if page.alumni %} aria-current="page"{% endif %}>Alumni</a>
+  </nav>
+  {% if content != '' %}<div class="directory-intro">{{ content }}</div>{% endif %}
+  {% assign members = site.members | sort: 'order' %}
+  {% unless site.data.site.development %}{% assign members = members | where_exp: 'm', 'm.example != true' %}{% endunless %}
+  {% if page.alumni %}
+    <h2>Alumni</h2>
+    {% assign alumni = members | where: 'status', 'Alumni' %}
+    {% for m in alumni %}
+      <article class="alumni-row">
+        <h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3>
+        <p class="directory-meta">{{ m.role | escape }}{% if m.years and m.years != '' %} · {{ m.years | escape }}{% endif %}{% if m.example %} · Example profile{% endif %}</p>
+        {% if m.current_affiliation and m.current_affiliation != '' %}<p>{{ m.current_affiliation | escape }}</p>{% endif %}
+      </article>
+    {% else %}<p>Alumni information will be added here.</p>{% endfor %}
+  {% else %}
+    {% assign current = members | where_exp: 'm', 'm.status != "Alumni"' %}
+    {% assign groups = 'Principal investigator,Postdoctoral researchers,Research staff,Graduate students,Undergraduate researchers,Visiting researchers' | split: ',' %}
+    {% for group in groups %}
+      {% assign people = current | where: 'group', group %}
+      {% if people.size > 0 %}
+        <section class="people-group">
+          <h2>{{ group }}</h2>
+          {% if group == 'Principal investigator' %}
+            {% for m in people %}{% include person.html member=m pi=true %}{% endfor %}
+          {% elsif group == 'Undergraduate researchers' %}
+            {% for m in people %}<article class="alumni-row"><h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3><div class="directory-meta">{{ m.role | escape }}{% if m.example %} · Example profile{% endif %}</div></article>{% endfor %}
+          {% else %}
+            <div class="person-grid">{% for m in people %}{% include person.html member=m %}{% endfor %}</div>
+          {% endif %}
+        </section>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</div></section>

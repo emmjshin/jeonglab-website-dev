@@ -18,7 +18,8 @@
         {% assign paths = '/research/,/people/,/publications/,/news/,/resources/,/join/' | split: ',' %}
         {% for name in names %}
           {% assign target = paths[forloop.index0] %}
-          <a href="{{ target | relative_url }}"{% if page.url == target %} aria-current="page"{% endif %}{% if forloop.last %} class="join-nav"{% endif %}>{{ name }}{% if forloop.last %}{% include arrow.html diagonal=true %}{% endif %}</a>
+          {% assign nav_prefix = page.url | slice: 0, target.size %}
+          <a href="{{ target | relative_url }}"{% if page.url == target %} aria-current="page"{% elsif nav_prefix == target %} aria-current="location"{% endif %}{% if forloop.last %} class="join-nav"{% endif %}>{{ name }}{% if forloop.last %}{% include arrow.html diagonal=true %}{% endif %}</a>
         {% endfor %}
       </nav>
     </div>

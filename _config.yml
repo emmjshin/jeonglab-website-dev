@@ -5,7 +5,22 @@ collections:
   publications:
     output: false
   news:
-    output: false
+    output: true
+    permalink: /news/:name/
+  research_areas:
+    output: true
+    permalink: /research/:name/
+  members:
+    output: true
+    permalink: /people/profile/:name/
+defaults:
+  - scope: {path: "", type: news}
+    values: {layout: news_article, example: false}
+  - scope: {path: "", type: research_areas}
+    values: {layout: research_area, order: 100, archived: false, featured: true}
+  - scope: {path: "", type: members}
+    values: {layout: member, order: 100, status: Current, example: false}
+
 exclude:
   - README.md
   - USER_GUIDE.md
