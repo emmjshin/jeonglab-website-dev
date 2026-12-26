@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<section class="interior directory-page detail-page"><div class="wrap">
+  {% include back-link.html target='/research/' label='Back to Research' %}
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.archived %}<p class="directory-meta">Archived research area</p>{% endif %}
+  <div class="detail-intro">{{ content }}</div>
+  {% if page.image and page.image != '' %}<figure class="research-figure"><div class="research-hero">{% include media.html src=page.image alt=page.image_alt eager=true %}</div>{% if page.image_caption and page.image_caption != '' %}<figcaption>{{ page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+  {% if page.questions and page.questions != '' %}<section class="detail-section"><h2>Research questions</h2>{{ page.questions | markdownify }}</section>{% endif %}
+  {% if page.projects.size > 0 %}
+    <section class="detail-section"><h2>Research projects</h2>
+      {% for project in page.projects %}
+        <article class="research-project"><h3>{{ project.title | escape }}</h3>{{ project.description | markdownify }}
+          {% if project.image and project.image != '' %}<figure class="project-figure"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}" loading="lazy">{% if project.caption and project.caption != '' %}<figcaption>{{ project.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+        </article>
+      {% endfor %}
+    </section>
+  {% endif %}
+  {% assign area_key = page.path | split: '/' | last | remove: '.md' %}
+  {% assign members = site.members | sort: 'order' | where_exp: 'm', 'm.status != "Alumni"' %}
+  {% unless site.data.site.development %}{% assign members = members | where_exp: 'm', 'm.example != true' %}{% endunless %}
+  {% capture people %}{% for m in members %}{% if m.research_areas contains area_key %}{% include person.html member=m %}{% endif %}{% endfor %}{% endcapture %}
+  {% assign people_clean = people | strip %}
+  {% if people_clean != '' %}<section class="detail-section"><h2>Researchers</h2><div class="person-grid research-people">{{ people }}</div></section>{% endif %}
+  {% assign papers = site.publications | sort: 'date' | reverse %}
+  {% unless site.data.site.development %}{% assign papers = papers | where_exp: 'p', 'p.example != true' %}{% endunless %}
+  {% capture related %}{% for paper in papers %}{% if paper.research_areas contains area_key %}{% include publication.html paper=paper compact=true %}{% endif %}{% endfor %}{% endcapture %}
+  {% assign related_clean = related | strip %}
+  {% if related_clean != '' %}<section class="detail-section"><h2>Selected publications</h2>{{ related }}<a class="text-link" href="{{ '/publications/' | relative_url }}?area={{ area_key | url_encode }}">All related publications {% include arrow.html %}</a></section>{% endif %}
+</div></section>

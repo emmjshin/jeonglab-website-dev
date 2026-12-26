@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<section class="interior directory-page"><div class="wrap">
+  <h1>{{ page.title | escape }}</h1>
+  <div class="directory-intro">{{ content }}</div>
+  {% assign areas = site.research_areas | sort: 'order' | where_exp: 'area', 'area.archived != true' %}
+  <div class="research-directory">
+    {% for area in areas %}
+      <article class="research-row">
+        <a class="research-thumbnail" href="{{ area.url | relative_url }}" aria-label="Explore {{ area.title | escape }}">{% include media.html src=area.image alt=area.image_alt %}</a>
+        <div>
+          <h2 class="content-title"><a href="{{ area.url | relative_url }}">{{ area.title | escape }}</a></h2>
+          {% if area.question and area.question != '' %}<p>{{ area.question | escape }}</p>{% endif %}
+          <p>{{ area.description | escape }}</p>
+          <a class="text-link" href="{{ area.url | relative_url }}">Explore this research {% include arrow.html %}</a>
+        </div>
+      </article>
+    {% else %}<p>Research areas will be added here.</p>{% endfor %}
+  </div>
+</div></section>

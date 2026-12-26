@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<section class="interior directory-page detail-page"><div class="wrap">
+  {% if page.status == 'Alumni' %}{% include back-link.html target='/people/alumni/' label='Back to People' %}{% else %}{% include back-link.html target='/people/' label='Back to People' %}{% endif %}
+  <div class="profile-header">
+    {% include portrait.html member=page class='portrait-large' %}
+    <div>
+      <h1>{{ page.title | escape }}</h1>
+      <div class="profile-role">{{ page.role | escape }}{% if page.example %} · Example profile{% endif %}</div>
+      {% if page.affiliation and page.affiliation != '' %}<div>{{ page.affiliation | escape }}</div>{% endif %}
+      {% if page.joined and page.joined != '' %}<div class="directory-meta">Joined {{ page.joined | escape }}</div>{% endif %}
+      {% if page.years and page.years != '' %}<div class="directory-meta">{{ page.years | escape }}</div>{% endif %}
+      {% if page.current_affiliation and page.current_affiliation != '' %}<div>{{ page.current_affiliation | escape }}</div>{% endif %}
+      {% include person-links.html member=page %}
+    </div>
+  </div>
+  {% assign profile_body = content | strip %}
+  {% if profile_body != '' or page.interest or page.research_areas.size > 0 %}
+    <section class="detail-section"><h2>Research interests</h2>
+      {% if profile_body != '' %}{{ content }}{% elsif page.interest %}<p>{{ page.interest | escape }}</p>{% endif %}
+      <div class="related-links">{% for area in site.research_areas %}{% assign key = area.path | split: '/' | last | remove: '.md' %}{% if page.research_areas contains key and area.archived != true %}<a class="text-link" href="{{ area.url | relative_url }}">{{ area.title | escape }} {% include arrow.html %}</a>{% endif %}{% endfor %}</div>
+    </section>
+  {% endif %}
+  {% if page.education and page.education != '' %}<section class="detail-section"><h2>Education</h2>{{ page.education | markdownify }}</section>{% endif %}
+  {% assign key = page.path | split: '/' | last | remove: '.md' %}
+  {% assign papers = site.publications | sort: 'date' | reverse %}
+  {% unless site.data.site.development %}{% assign papers = papers | where_exp: 'p', 'p.example != true' %}{% endunless %}
+  {% capture related %}{% for paper in papers %}{% if paper.members contains key %}{% include publication.html paper=paper compact=true %}{% endif %}{% endfor %}{% endcapture %}
+  {% assign related_clean = related | strip %}
+  {% if related_clean != '' %}<section class="detail-section"><h2>Selected publications</h2>{{ related }}</section>{% endif %}
+</div></section>

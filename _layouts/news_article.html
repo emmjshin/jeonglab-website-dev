@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<section class="interior directory-page detail-page"><div class="wrap">
+  {% include back-link.html target='/news/' label='Back to News' %}
+  <div class="directory-meta article-category">{{ page.category | escape }}{% if page.example %} · Example entry{% endif %}</div>
+  <h1 class="article-title">{{ page.title | escape }}</h1>
+  <time class="directory-meta" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d %B %Y' }}</time>
+  <div class="news-article-body">
+    {% if page.image and page.image != '' %}<figure class="article-figure"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">{% if page.image_caption and page.image_caption != '' %}<figcaption>{{ page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+    {% if page.description and page.description != '' %}<p>{{ page.description | escape }}</p>{% endif %}
+    {{ content }}
+    {% if page.source_url and page.source_url != '' %}<a class="text-link" href="{{ page.source_url | escape }}">{% if page.category == 'Media' %}View original coverage{% elsif page.category == 'Publications' %}Read paper{% else %}View original source{% endif %} {% include arrow.html diagonal=true %}</a>{% endif %}
+    {% if page.photos.size > 0 %}<div class="album article-album">{% for photo in page.photos %}<figure><img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">{% if photo.caption and photo.caption != '' %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}</figure>{% endfor %}</div>{% endif %}
+  </div>
+</div></section>
