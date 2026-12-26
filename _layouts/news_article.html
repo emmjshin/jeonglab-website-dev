@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<section class="interior directory-page detail-page"><div class="wrap">
+<section class="interior directory-page detail-page news-article-page"><div class="wrap">
   {% include back-link.html target='/news/' label='Back to News' %}
   <div class="directory-meta article-category">{{ page.category | escape }}{% if page.example %} · Example entry{% endif %}</div>
   <h1 class="article-title">{{ page.title | escape }}</h1>
@@ -14,3 +14,4 @@ layout: default
     {% if page.photos.size > 0 %}<div class="album article-album">{% for photo in page.photos %}<figure><img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">{% if photo.caption and photo.caption != '' %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}</figure>{% endfor %}</div>{% endif %}
   </div>
 </div></section>
+<script src="{{ '/assets/js/news.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
