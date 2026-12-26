@@ -1,5 +1,5 @@
 ---
-title: "Polar animal genomics"
+title: "Polar animals"
 order: 30
 featured: true
 archived: false

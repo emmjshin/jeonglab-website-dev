@@ -7,7 +7,7 @@ layout: default
     {% include portrait.html member=page class='portrait-large' %}
     <div>
       <h1>{{ page.title | escape }}</h1>
-      <div class="profile-role">{{ page.role | escape }}{% if page.example %} · Example profile{% endif %}</div>
+      <div class="profile-role">{{ page.role | escape }}</div>
       {% if page.affiliation and page.affiliation != '' %}<div>{{ page.affiliation | escape }}</div>{% endif %}
       {% if page.joined and page.joined != '' %}<div class="directory-meta">Joined {{ page.joined | escape }}</div>{% endif %}
       {% if page.years and page.years != '' %}<div class="directory-meta">{{ page.years | escape }}</div>{% endif %}

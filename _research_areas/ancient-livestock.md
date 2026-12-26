@@ -1,5 +1,5 @@
 ---
-title: "Ancient livestock genomics"
+title: "Ancient livestock"
 order: 20
 featured: true
 archived: false

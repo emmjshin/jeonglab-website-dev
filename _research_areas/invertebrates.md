@@ -1,5 +1,5 @@
 ---
-title: "Invertebrate genomics"
+title: "Invertebrates"
 order: 40
 featured: true
 archived: false
