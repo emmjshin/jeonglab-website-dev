@@ -4,7 +4,10 @@
   <div class="person-text">
     <h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3>
     <div class="person-role">{{ m.role | escape }}</div>
-    {% if include.pi != true and m.interest and m.interest != '' %}<p class="person-interest">{{ m.interest | escape }}</p>{% endif %}
+    {% unless include.pi %}
+      {% if m.affiliation and m.affiliation != '' %}<p class="person-affiliation">{{ m.affiliation | escape }}</p>{% endif %}
+      {% if m.interest and m.interest != '' %}<p class="person-interest">{{ m.interest | escape }}</p>{% endif %}
+    {% endunless %}
     <a class="text-link" href="{{ m.url | relative_url }}">View profile {% include arrow.html %}</a>
   </div>
 </article>

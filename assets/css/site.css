@@ -269,3 +269,17 @@ figure figcaption { font-size: 13px; color: var(--ink); margin-top: 7px; }
   .profile-header .portrait { width: 95px; }
   .profile-header h1 { font-size: 28px; }
 }
+
+/* People and News: keep active underlines, remove the redundant navigation rule. */
+.people-directory .subnav, .news-board .subnav { border-bottom: 0; }
+.people-directory .person-pi { border-top: 1px solid var(--rule); padding-top: 16px; }
+/* Portrait and profile link share a baseline at the bottom of each directory entry. */
+.people-directory .person-row { align-items: stretch; }
+.people-directory .person-row > a { align-self: flex-start; }
+.people-directory .person-row .portrait { width: 104px; }
+.people-directory .person-pi .portrait { width: 125px; }
+.people-directory .person-text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.people-directory .person-role { margin: 0; line-height: 1.45; }
+.people-directory .person-interest, .people-directory .person-affiliation { font-size: 14px; line-height: 1.4; margin: 0; }
+.people-directory .person-text > .text-link { margin-top: auto; padding-top: 7px; }
+@media (max-width: 650px) { .people-directory .person-grid { grid-template-columns: 1fr; } }
