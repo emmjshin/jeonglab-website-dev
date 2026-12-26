@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<section class="interior directory-page"><div class="wrap">
+<section class="interior directory-page research-page"><div class="wrap">
   <h1>{{ page.title | escape }}</h1>
   <div class="directory-intro">{{ content }}</div>
   {% assign areas = site.research_areas | sort: 'order' | where_exp: 'area', 'area.archived != true' %}
