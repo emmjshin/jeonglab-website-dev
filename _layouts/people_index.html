@@ -31,7 +31,16 @@ layout: default
           {% if group == 'Principal investigator' %}
             {% for m in people %}{% include person.html member=m pi=true %}{% endfor %}
           {% elsif group == 'Undergraduate researchers' %}
-            {% for m in people %}<article class="alumni-row"><h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3><div class="directory-meta">{{ m.role | escape }}</div></article>{% endfor %}
+            <div class="person-grid undergraduate-grid">
+              {% for m in people %}
+                <article class="person-row undergraduate-row">
+                  <div class="person-text">
+                    <h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3>
+                    <div class="person-role">{{ m.role | escape }}</div>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
           {% else %}
             <div class="person-grid">{% for m in people %}{% include person.html member=m %}{% endfor %}</div>
           {% endif %}

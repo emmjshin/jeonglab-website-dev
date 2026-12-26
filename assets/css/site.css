@@ -279,3 +279,7 @@ figure figcaption { font-size: 13px; color: var(--ink); margin-top: 7px; }
 .people-page .person-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .people-page .person-interest { font-size: 13px; line-height: 1.4; margin: 0; }
 .people-page .person-text > .text-link { margin-top: auto; padding-top: 8px; }
+
+/* Match undergraduate typography and keep a modest gap between directory sections. */
+.people-page .people-group + .people-group { margin-top: 40px; }
+.people-page .undergraduate-row { display: block; }
