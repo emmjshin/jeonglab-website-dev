@@ -166,7 +166,7 @@ p { margin: 0 0 12px; }
 .directory-intro { margin-bottom: 28px; }
 .directory-intro:empty { display: none; }
 .directory-meta { color: var(--ink); font-size: 14px; }
-.subnav { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 23px; border-bottom: 1px solid var(--rule); padding-bottom: 17px; margin-bottom: 25px; font-size: 15px; }
+.subnav { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 23px; border-bottom: 0; padding-bottom: 0; margin-bottom: 25px; font-size: 15px; }
 .subnav a, .subnav button { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; padding: 0 0 2px; cursor: pointer; text-decoration: none; }
 .subnav a:hover, .subnav button:hover { color: var(--plum); text-decoration: none; }
 .subnav a[aria-current], .subnav button[aria-pressed=true] { color: var(--plum); border-bottom-color: var(--plum); }
@@ -269,3 +269,13 @@ figure figcaption { font-size: 13px; color: var(--ink); margin-top: 7px; }
   .profile-header .portrait { width: 95px; }
   .profile-header h1 { font-size: 28px; }
 }
+
+/* People directory: align profile links to portrait bottoms and place the rule below the PI heading. */
+.people-page .person-pi { border-top: 1px solid var(--rule); padding-top: 16px; }
+.people-page .person-row { align-items: stretch; }
+.people-page .person-row > a { align-self: flex-start; }
+.people-page .person-row .portrait { width: 100px; }
+.people-page .person-pi .portrait { width: 125px; }
+.people-page .person-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.people-page .person-interest { font-size: 13px; line-height: 1.4; margin: 0; }
+.people-page .person-text > .text-link { margin-top: auto; padding-top: 8px; }
