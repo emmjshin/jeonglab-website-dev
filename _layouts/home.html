@@ -15,7 +15,7 @@ layout: default
     <div class="research-overview">
       <h2>Our research</h2>
       <div class="research-grid">
-        {% assign themes = site.research_areas | sort: 'order' | where_exp: 'area', 'area.archived != true and area.featured != false' %}
+        {% assign themes = site.research_areas | sort: 'order' | where_exp: 'area', 'area.archived != true' | where_exp: 'area', 'area.featured != false' %}
         {% for theme in themes %}
         <article class="theme">
           <h3>{{ theme.title | escape }}</h3>
