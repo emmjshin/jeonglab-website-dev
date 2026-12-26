@@ -1,5 +1,5 @@
 ---
-title: "Ancient human genomics"
+title: "Ancient humans"
 order: 10
 featured: true
 archived: false

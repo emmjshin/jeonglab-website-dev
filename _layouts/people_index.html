@@ -16,7 +16,7 @@ layout: default
     {% for m in alumni %}
       <article class="alumni-row">
         <h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3>
-        <p class="directory-meta">{{ m.role | escape }}{% if m.years and m.years != '' %} · {{ m.years | escape }}{% endif %}{% if m.example %} · Example profile{% endif %}</p>
+        <p class="directory-meta">{{ m.role | escape }}{% if m.years and m.years != '' %} · {{ m.years | escape }}{% endif %}</p>
         {% if m.current_affiliation and m.current_affiliation != '' %}<p>{{ m.current_affiliation | escape }}</p>{% endif %}
       </article>
     {% else %}<p>Alumni information will be added here.</p>{% endfor %}
@@ -31,7 +31,7 @@ layout: default
           {% if group == 'Principal investigator' %}
             {% for m in people %}{% include person.html member=m pi=true %}{% endfor %}
           {% elsif group == 'Undergraduate researchers' %}
-            {% for m in people %}<article class="alumni-row"><h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3><div class="directory-meta">{{ m.role | escape }}{% if m.example %} · Example profile{% endif %}</div></article>{% endfor %}
+            {% for m in people %}<article class="alumni-row"><h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3><div class="directory-meta">{{ m.role | escape }}</div></article>{% endfor %}
           {% else %}
             <div class="person-grid">{% for m in people %}{% include person.html member=m %}{% endfor %}</div>
           {% endif %}

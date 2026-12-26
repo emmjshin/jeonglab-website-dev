@@ -3,10 +3,8 @@
   <a href="{{ m.url | relative_url }}" aria-label="View {{ m.title | escape }} profile">{% include portrait.html member=m %}</a>
   <div class="person-text">
     <h3 class="content-title"><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3>
-    <div class="person-role">{{ m.role | escape }}{% if m.example %} · Example profile{% endif %}</div>
-    {% if m.interest and m.interest != '' %}<p class="person-interest">{{ m.interest | escape }}</p>{% endif %}
-    {% if include.pi and m.affiliation and m.affiliation != '' %}<p class="person-interest">{{ m.affiliation | escape }}</p>{% endif %}
+    <div class="person-role">{{ m.role | escape }}</div>
+    {% if include.pi != true and m.interest and m.interest != '' %}<p class="person-interest">{{ m.interest | escape }}</p>{% endif %}
     <a class="text-link" href="{{ m.url | relative_url }}">View profile {% include arrow.html %}</a>
-    {% if include.pi %}{% include person-links.html member=m %}{% endif %}
   </div>
 </article>
