@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Home
-headline: POPULATION & EVOLUTIONARY GENOMICS
+headline: POPULATION GENOMICS
 hero_images:
   - image: /images/placeholder-steppe.svg
     alt: Illustrative placeholder for ancient human research imagery
