@@ -3,7 +3,7 @@ title: Dongyoung Kim
 group: Graduate students
 role: PhD student
 status: Current
-order: 34
+order: 33
 interest: Opiliones & Invertebrates
 email: qvstkim@gmail.com
 links: []
