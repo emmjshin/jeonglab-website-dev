@@ -1,13 +1,15 @@
 ---
-title: "Member name"
-group: "Graduate students"
-role: "PhD student"
-status: "Current"
+title: Dongyoung Kim
+group: Graduate students
+role: PhD student
+status: Current
 order: 20
-interest: "Ancient human genomics"
-research_areas: ["ancient-human"]
+interest: Opiliones & Invertebrates
+email: qvstkim@gmail.com
+links: []
+research_areas:
+  - invertebrates
+education: 2023–present · Graduate studies, Seoul National University
 example: true
-education: "2025–present · Graduate studies, Seoul National University (example)"
 ---
-
 This example profile illustrates how a lab member can introduce their research interests.
