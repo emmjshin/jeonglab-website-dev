@@ -4,7 +4,7 @@ group: Graduate students
 role: Master's student
 status: Current
 order: 40
-portrait: /images/profile-img-3049.jpeg
+portrait: /images/img-2677-cropped.jpg
 interest: Araneae & Invertebrates
 joined: "2026"
 email: mj.shin@snu.ac.kr
