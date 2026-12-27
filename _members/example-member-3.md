@@ -12,8 +12,8 @@ links: []
 research_areas:
   - invertebrates
 education: |-
-  2020-2025 · Undergraduate studies, Korea University  
-  2025–present · Graduate studies, Seoul National University
+  2020-2026 · Undergraduate studies, Korea University  
+  2026–present · Graduate studies, Seoul National University
 example: true
 ---
 This example profile illustrates how a lab member can introduce their research interests.
