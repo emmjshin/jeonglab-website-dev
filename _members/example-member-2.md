@@ -3,7 +3,7 @@ title: Donghee Kim
 group: Graduate students
 role: PhD
 status: Current
-order: 30
+order: 20
 interest: Ancient livestock genomics
 email: dongkeeeee@gmail.com
 links: []
